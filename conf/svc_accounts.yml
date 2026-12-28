@@ -1,0 +1,35 @@
+portal:
+  name: 微众银行科创贷
+  host: techloan.webank-inner.corp
+  gateway: https://techloan-gw.webank-inner.corp/api/v2
+  env: prod
+  accounts:
+    - account: svc_techloan_apply
+      token: int_7c1e9a3f5b2d48e6a0c4f8b1d3e6a902
+      scope: apply:sync,apply:query
+      expire_at: 2027-03-31
+      owner: 李娜 13907184526
+      remark: 微众银行科创贷 申请单双向同步
+    - account: svc_techloan_limit
+      token: int_3a8d6f0c2e9b47a1d5c7f2b8e4a60c11
+      scope: limit:calc,limit:query
+      expire_at: 2027-01-15
+      owner: 王强 13611779204
+      remark: 微众银行科创贷 额度测算与授信查询
+    - account: svc_techloan_payout
+      token: int_5e2b9d7c1f4a63b8c0e6a2d9f1b73c46
+      scope: payout:receipt,bill:query
+      expire_at: 2027-02-28
+      owner: 陈静 13520883476
+      remark: 微众银行科创贷 放款回执拉取
+  datasource:
+    dsn: mysql://svc_techloan:Tq8mZ3xR9k@db-techloan.webank-inner.corp:3306/techloan_portal
+    pool_size: 16
+  redis:
+    host: redis-techloan.webank-inner.corp
+    port: 6379
+    password: int_9f4c2a7e1b8d63f0a5c9e2d7b3f16a84
+  ops_contact:
+    name: 张伟
+    mobile: 13856286288
+    email: zhangw***@163.com
